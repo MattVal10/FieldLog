@@ -1,0 +1,141 @@
+<!-- run in terminal: python3 -m http.server 8000 -->
+<!-- open google with: http://localhost:8000/FieldLog.html -->
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FieldLog — Sample dashboard</title>
+<meta name="description" content="FieldLog environmental sample export viewer">
+<style>
+:root{color-scheme:light;--ink:#182b24;--muted:#65766d;--green:#24684c;--border:#dce4de;--surface:#fff;--bg:#f4f7f4;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-size:16px}button,input,select,textarea{font:inherit}button{cursor:pointer;border:1px solid var(--border);border-radius:8px;background:white;color:var(--ink);padding:11px 15px;font-weight:600;display:inline-flex;justify-content:center;align-items:center;gap:8px;white-space:nowrap}button:hover{background:#eef5ef}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #80b9a0;outline-offset:2px}button:disabled{opacity:.45;cursor:not-allowed}button.primary{background:var(--green);color:#fff;border-color:var(--green)}button.primary:hover:not(:disabled){background:#19553c}button.small{padding:7px 10px;font-size:14px}button.link{padding:0;border:0;background:none;color:var(--green);font-size:14px;text-decoration:underline;text-underline-offset:3px}header{height:70px;background:#18372c;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 max(24px, calc((100vw - 1320px)/2));gap:16px}.brand{display:flex;align-items:center;gap:12px}.logo{width:36px;height:36px;border:1px solid #80ae95;border-radius:10px;display:grid;place-items:center;background:#285541}.brand strong{font-size:22px;letter-spacing:-.8px}.brand small{display:block;color:#b6cbbf;font-size:12px}.credit{font-size:13px;color:#c0d5c9;text-align:right}main{max-width:1320px;margin:auto;padding:34px 24px 48px}.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:26px}h1{margin:0 0 7px;font-size:clamp(27px,4vw,36px);letter-spacing:-1.2px;line-height:1.15}p{margin:0;color:var(--muted);line-height:1.55}h2{font-size:18px;margin:0;letter-spacing:-.25px}h3{font-size:16px;margin:0 0 8px}.layout{display:grid;grid-template-columns:285px minmax(0,1fr);gap:22px;align-items:start}.card{background:var(--surface);border:1px solid var(--border);border-radius:13px;box-shadow:0 2px 8px #192d2210}.side{padding:20px;display:flex;flex-direction:column;gap:19px}.status{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:650}.dot{height:9px;width:9px;border-radius:50%;background:#9ba9a0}.dot.on{background:#2b9761}.dot.busy{background:#d59732}.dot.error{background:#bc514a}.device{background:#f5f8f6;padding:13px;border:1px solid #e4ebe5;border-radius:9px}.device p{font-size:13px;margin-top:6px}.stack{display:flex;flex-direction:column;gap:10px}.hint{font-size:14px}.steps{list-style:none;counter-reset:steps;padding:0;margin:0;display:grid;gap:13px}.steps li{counter-increment:steps;display:flex;gap:10px;font-size:14px;line-height:1.5;color:var(--muted)}.steps li:before{content:counter(steps);border-radius:50%;background:#e6efe9;color:#326046;flex:none;width:24px;height:24px;display:grid;place-items:center;font-weight:700;font-size:12px}.divider{border-top:1px solid var(--border)}.check{display:flex;align-items:flex-start;gap:9px;font-size:14px;line-height:1.5;color:var(--muted);cursor:pointer}.check input{margin-top:4px;accent-color:var(--green)}.content{display:flex;flex-direction:column;gap:18px;min-width:0}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.metric{padding:19px}.metric .label{font-size:14px;color:var(--muted);font-weight:550}.metric strong{display:block;font-size:30px;letter-spacing:-1px;line-height:1.5;font-variant-numeric:tabular-nums}.metric small{font-size:12px;color:var(--muted)}.tablecard{overflow:hidden}.cardhead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:19px 20px;border-bottom:1px solid var(--border)}.subtitle{font-size:13px;margin-top:4px;color:var(--muted)}.toolbar{padding:13px 20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--border)}input[type=search],select{border:1px solid var(--border);padding:10px 12px;border-radius:8px;background:#fff;color:var(--ink);min-height:42px}input[type=search]{flex:1;min-width:130px}select{max-width:100%;min-width:150px}.tablewrap{overflow:auto;min-height:290px}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:left;font-size:14px}th{background:#f4f7f4;color:#587164;font-size:12px;text-transform:uppercase;letter-spacing:.04em;padding:13px 16px;font-weight:700}td{padding:15px 16px;border-top:1px solid #edf0ed;font-variant-numeric:tabular-nums}td:first-child{font-weight:700;color:var(--green)}td.num{text-align:right}th.num{text-align:right}tr:hover td{background:#f7faf7}.empty{display:flex;min-height:300px;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:28px;gap:10px}.emptyicon{width:55px;height:55px;border-radius:15px;background:#e7efe9;color:var(--green);display:grid;place-items:center;margin-bottom:5px}.empty p{max-width:370px;font-size:14px}.empty h3{margin:0;font-size:18px}.tablefoot{padding:12px 20px;border-top:1px solid var(--border);font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.banner{background:#e8f2ec;border:1px solid #c9dfd0;border-radius:9px;padding:12px 15px;color:#24563b;font-size:14px;line-height:1.5}.banner.warn{background:#fff5e4;border-color:#edd7a8;color:#795310}.banner.err{background:#fff0ed;color:#923b31;border-color:#edc6bf}.banner[hidden],.empty[hidden],table[hidden]{display:none}.logcard{padding:16px 20px}.loghead{display:flex;justify-content:space-between;align-items:center;gap:10px}.loghead button{font-weight:550}pre{background:#152d24;color:#d7e9dc;border-radius:8px;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:200px;overflow:auto;font:12px/1.6 ui-monospace,monospace;margin:12px 0 0}dialog{border:1px solid var(--border);border-radius:14px;padding:24px;max-width:600px;width:calc(100% - 28px);color:var(--ink);box-shadow:0 10px 70px #0003}dialog::backdrop{background:#152c2480}textarea{width:100%;min-height:180px;resize:vertical;border:1px solid var(--border);border-radius:8px;padding:12px;font:13px/1.5 ui-monospace,monospace;margin:14px 0}.modalfoot{display:flex;justify-content:flex-end;gap:8px}.muted{color:var(--muted)}.hidden{display:none!important}footer{font-size:12px;text-align:center;color:var(--muted);padding:12px 20px 28px}svg{flex:none}@media(max-width:900px){.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr}.side .divider{display:none}.top{align-items:flex-start}.stats{gap:10px}}@media(max-width:560px){main{padding:22px 14px}.side{display:flex}.top{flex-direction:column}.top button{width:100%}.stats{grid-template-columns:1fr}.metric{padding:12px 16px}.metric strong{font-size:25px}.cardhead{align-items:flex-start;flex-direction:column}.credit{display:none}.toolbar{padding:12px}.tablefoot{padding:12px}.brand small{display:none}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V4h10l4 4v12H5z"/><path d="M15 4v5h4M8 15l3-3 2 2 3-4"/></svg></div><div><strong>FieldLog</strong><small>Environmental sample documentation</small></div></div><div class="credit">Matthew Valencia · CSE 474</div></header>
+<main>
+<div class="top"><div><h1>Sample dashboard</h1><p>View and download environmental samples from your FieldLog device</p></div><button class="primary" id="download" disabled><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download CSV</button></div>
+<div class="layout">
+<aside class="card side">
+<div><h2>Device connection</h2><div class="device" style="margin-top:13px"><div class="status"><span id="dot" class="dot"></span><span id="connection">Disconnected</span></div><p>ESP32-S3 · USB serial · 115200 baud</p></div></div>
+<div class="stack"><button class="primary" id="connect"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v15m0-15-3 3m3-3 3 3M7 10H5v3l7 4m5-7h2v3l-7 4"/><circle cx="12" cy="20" r="2"/></svg>Connect device</button><p class="hint" id="support">Use desktop Chrome or Edge and close Arduino Serial Monitor before connecting</p></div>
+<div class="divider"></div>
+<div><h3>Export samples</h3><ol class="steps"><li>Connect FieldLog to your computer with a USB data cable</li><li>Select its serial port using Connect device</li><li>Tap a registered RFID card and press button 2 on your IR remote</li><li>Wait for export to complete, then download CSV</li></ol></div>
+<label class="check"><input type="checkbox" id="auto">Automatically download CSV after each complete device export</label>
+<div class="divider"></div>
+<div class="stack"><button id="import">Import CSV or serial log</button><button id="demo">Load example samples</button></div>
+<p class="hint">Data stays in your browser. Download before refreshing or closing this page.</p>
+</aside>
+<section class="content">
+<div id="notice" class="banner" role="status">Connect FieldLog and trigger an export from your remote to receive samples.</div>
+<div class="stats"><div class="card metric"><span class="label">Exported samples</span><strong id="total">0</strong><small id="total-note">No export received</small></div><div class="card metric"><span class="label">Researchers</span><strong id="researchers">0</strong><small>Unique names in export</small></div><div class="card metric"><span class="label">Average light</span><strong id="avg">—</strong><small>Weighted mean · ADC 0–4095</small></div></div>
+<div class="card tablecard">
+<div class="cardhead"><div><h2>Sample records</h2><div class="subtitle" id="source">Awaiting device export</div></div><button class="small" id="clear" disabled>Clear view</button></div>
+<div class="toolbar"><input id="search" type="search" placeholder="Search samples, names or dates" aria-label="Search samples"><select id="filter" aria-label="Filter researcher"><option value="">All researchers</option></select></div>
+<div class="tablewrap"><div class="empty" id="empty"><div class="emptyicon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 3h14v18H5zM8 8h8m-8 4h8m-8 4h6"/></svg></div><h3 id="emptyTitle">No samples received</h3><p id="emptyText">Your sample records will appear here once FieldLog finishes exporting.</p><button id="demo2" class="small">Try example data</button></div><table id="table" hidden><thead><tr><th>Sample</th><th>Researcher</th><th>Date</th><th>Time</th><th class="num">Average</th><th class="num">Min</th><th class="num">Max</th><th class="num">Readings</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="tablefoot"><span id="shown">0 samples</span><span>Light values are raw ADC readings, not lux</span></div>
+</div>
+<div class="card logcard"><div class="loghead"><div><h2>Serial activity</h2><p class="subtitle">Device output and export status</p></div><button class="small" id="toggleLog" aria-expanded="false">Show log</button></div><pre id="log" hidden>No serial activity yet</pre></div>
+</section>
+</div>
+</main>
+<footer>FieldLog · CSE 474 Embedded Systems Final Project · Matthew Valencia</footer>
+<dialog id="importDialog"><h2>Import sample data</h2><p style="margin-top:8px">Choose a CSV file or paste output from Arduino Serial Monitor, including export markers if present.</p><input type="file" id="file" accept=".csv,.txt,.log,text/csv,text/plain" style="margin-top:16px;max-width:100%"><textarea id="paste" aria-label="CSV or serial text" placeholder="BEGIN_EXPORT&#10;Sample,Researcher,Date,Time,Average,Min,Max,Readings&#10;...&#10;END_EXPORT"></textarea><div class="banner err" id="importError" hidden></div><div class="modalfoot"><button id="cancelImport">Cancel</button><button class="primary" id="confirmImport">Import samples</button></div></dialog>
+<script>
+'use strict';
+const HEADER='Sample,Researcher,Date,Time,Average,Min,Max,Readings';
+const $=id=>document.getElementById(id);
+let records=[], origin='', port=null, reader=null, reading=false, readTask=null, connecting=false, activity=[], capture=null, carry='';
+const integer=s=>/^\d+$/.test(s)&&Number.isSafeInteger(Number(s));
+const number=s=>/^\d+(?:\.\d+)?$/.test(s)&&Number.isFinite(Number(s));
+function csvFields(line){
+ const fields=[]; let v='', quoted=false, closed=false;
+ for(let i=0;i<line.length;i++){const c=line[i];if(quoted){if(c==='"'){if(line[i+1]==='"'){v+='"';i++;}else{quoted=false;closed=true;}}else v+=c;}else if(c===','){fields.push(v);v='';closed=false;}else if(c==='"'&&!v&&!closed){quoted=true;}else if(closed){throw Error('Unexpected characters after quoted field');}else if(c==='"'){throw Error('Unexpected quote');}else v+=c;}
+ if(quoted)throw Error('Unclosed CSV quote');fields.push(v);return fields;
+}
+function parseRow(line){
+ const f=csvFields(line);
+ if(f.length!==8) throw Error('Expected 8 CSV columns');
+ const [id,name,date,time,avg,min,max,n]=f;
+ if(!integer(id)||Number(id)<1||!name.trim()||!/^\d{4}-\d{2}-\d{2}$/.test(date)||!/^\d{2}:\d{2}:\d{2}$/.test(time)||!number(avg)||!integer(min)||!integer(max)||!integer(n)||Number(n)<1||Number(min)>Number(max)||Number(max)>4095||Number(avg)<Number(min)-.01||Number(avg)>Number(max)+.01)throw Error('Invalid sample row: '+line.slice(0,100));
+ return f;
+}
+function msg(message,type=''){const el=$('notice');el.className='banner'+(type?' '+type:'');el.textContent=message;}
+function log(line){activity.push(line);if(activity.length>120)activity.shift();$('log').textContent=activity.join('\n');$('log').scrollTop=$('log').scrollHeight;}
+function setConnection(state,tone=''){ $('connection').textContent=state;$('dot').className='dot'+(tone?' '+tone:''); }
+function render(){
+ const names=[...new Set(records.map(r=>r[1]))].sort(), old=$('filter').value;
+ $('filter').replaceChildren(new Option('All researchers',''),...names.map(n=>new Option(n,n)));$('filter').value=names.includes(old)?old:'';
+ $('total').textContent=records.length;$('researchers').textContent=names.length;
+ const weight=records.reduce((a,r)=>a+Number(r[7]),0);
+ $('avg').textContent=weight?(records.reduce((a,r)=>a+Number(r[4])*Number(r[7]),0)/weight).toFixed(1):'—';
+ $('total-note').textContent=origin?'Latest loaded export':'No export received';
+ $('source').textContent=origin||'Awaiting device export';
+ $('download').disabled=!origin;$('clear').disabled=!origin;
+ draw();
+}
+function draw(){
+ const q=$('search').value.trim().toLowerCase(), person=$('filter').value;
+ const filtered=records.filter(r=>(!person||r[1]===person)&&(!q||r.join(' ').toLowerCase().includes(q)));
+ $('rows').replaceChildren();
+ for(const r of filtered){const tr=document.createElement('tr');r.forEach((v,i)=>{const td=document.createElement('td');td.textContent=i===0?'#'+v:v;if(i>=4)td.className='num';tr.append(td);});$('rows').append(tr);}
+ $('table').hidden=!filtered.length;$('empty').hidden=!!filtered.length;
+ $('emptyTitle').textContent=records.length?'No matching samples':origin?'Export contains no samples':'No samples received';
+ $('emptyText').textContent=records.length?'Change your search or researcher filter.':origin?'FieldLog has no saved samples in this export.':'Your sample records will appear here once FieldLog finishes exporting.';
+ $('demo2').hidden=!!origin;$('shown').textContent=filtered.length+' of '+records.length+' samples';
+}
+function install(rows,label){records=rows;origin=label;$('search').value='';$('filter').value='';render();}
+function stamp(){return new Date().toLocaleString();}
+function consume(line){
+ line=line.trim(); if(!line)return;log(line);
+ if(line==='BEGIN_EXPORT'){capture={rows:[],header:false,error:null,ids:new Set()};msg('Receiving export… Keep FieldLog connected.');return;}
+ if(!capture)return;
+ if(line==='END_EXPORT'){
+  const c=capture;capture=null;
+  if(!c.header||c.error){msg('Export rejected: '+(c.error||'missing CSV header')+'. Previous data retained. Try exporting again.','err');return;}
+  install(c.rows,'Device export · '+stamp());msg('Export complete — '+c.rows.length+' sample'+(c.rows.length===1?'':'s')+' received.');
+  if($('auto').checked)downloadCSV();return;
+ }
+ if(line.startsWith('LCD:')||line.startsWith('Unknown RFID UID:')||line.startsWith('IR button code:'))return;
+ if(line===HEADER){if(capture.header)capture.error='Duplicate CSV header';capture.header=true;return;}
+ if(!capture.header){capture.error='Missing CSV header before sample data';return;}
+ try{const row=parseRow(line);if(capture.ids.has(row[0]))throw Error('Duplicate sample ID '+row[0]);capture.ids.add(row[0]);capture.rows.push(row);msg('Receiving export… '+capture.rows.length+' samples received.');}catch(e){capture.error=e.message;}
+}
+function chunk(text){carry+=text;if(carry.length>1000000){carry='';capture=null;msg('Serial line too long. Export canceled.','err');return;}let i;while((i=carry.indexOf('\n'))>=0){const line=carry.slice(0,i);carry=carry.slice(i+1);consume(line);}}
+async function readLoop(p){
+ let decoder=new TextDecoder();try{while(reading&&p.readable){reader=p.readable.getReader();try{while(reading){const {value,done}=await reader.read();if(done)break;chunk(decoder.decode(value,{stream:true}));}}finally{reader.releaseLock();reader=null;}if(reading)break;}}catch(e){if(reading)msg('Serial reading stopped: '+e.message,'err');}finally{reading=false;try{await p.close();}catch{}if(port===p)port=null;const incomplete=!!capture;capture=null;carry='';setConnection('Disconnected');$('connect').disabled=false;$('connect').textContent='Connect device';if(incomplete)msg('Connection ended before END_EXPORT. Previous data retained.','warn');else log('Device disconnected');}
+}
+async function connect(){
+ if(connecting)return;
+ if(port){reading=false;$('connect').disabled=true;try{await reader?.cancel();await readTask;}catch(e){msg('Disconnect error: '+e.message,'err');}return;}
+ if(!('serial' in navigator)){msg('Web Serial is unavailable here. Open this page in desktop Chrome or Edge, or serve this file using localhost.','warn');return;}
+ connecting=true;$('connect').disabled=true;setConnection('Connecting…','busy');
+ let selected;
+ try{selected=await navigator.serial.requestPort();await selected.open({baudRate:115200});port=selected;reading=true;carry='';capture=null;setConnection('Connected','on');$('connect').textContent='Disconnect device';log('Connected at 115200 baud');msg('Device connected. Tap RFID and press remote button 2 to export.');readTask=readLoop(selected);}
+ catch(e){if(selected&&selected.readable)try{await selected.close();}catch{}setConnection('Disconnected');msg(e.name==='NotFoundError'?'No serial port selected.':'Could not connect: '+e.message+'. Close Arduino Serial Monitor and try again.','warn');}
+ finally{connecting=false;$('connect').disabled=false;}
+}
+function escapeCSV(s){s=String(s);return /[",\r\n]/.test(s)?'"'+s.replaceAll('"','""')+'"':s;}
+function csvText(rows){return HEADER+'\r\n'+rows.map(r=>r.map((v,i)=>escapeCSV(i===1&&/^\s*[=+\-@]/.test(v)?"'"+v:v)).join(',')).join('\r\n')+(rows.length?'\r\n':'');}
+function downloadCSV(){if(!origin)return;const b=new Blob([csvText(records)],{type:'text/csv;charset=utf-8'});saveBlob(b,'fieldlog-'+(origin.startsWith('Example')?'example-':'')+new Date().toISOString().replace(/[:.]/g,'-')+'.csv');}
+function saveBlob(blob,name){const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);}
+function importText(text){
+ const lines=text.replace(/^\uFEFF/,'').split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+ let input=lines;if(lines.includes('BEGIN_EXPORT')){const end=lines.lastIndexOf('END_EXPORT');const start=lines.lastIndexOf('BEGIN_EXPORT');if(end<start)throw Error('Incomplete export. Missing END_EXPORT');input=lines.slice(start+1,end).filter(s=>!s.startsWith('LCD:')&&!s.startsWith('Unknown RFID UID:')&&!s.startsWith('IR button code:'));}
+ if(input[0]!==HEADER)throw Error('Missing or incorrect FieldLog CSV header');
+ const rows=input.slice(1).map(parseRow);if(new Set(rows.map(r=>r[0])).size!==rows.length)throw Error('Duplicate sample IDs');return rows;
+}
+function demo(){if(capture){msg('Wait for device export to finish before loading examples.','warn');return;}if(origin&&!confirm('Replace current view with example samples? Download current CSV first if needed.'))return;const rows=[['1','Matthew','2026-12-17','14:12:04','1284.62','1150','1432','500'],['2','Matthew','2026-12-17','14:16:38','2390.18','2210','2524','500'],['3','Researcher 2','2026-12-17','14:22:11','684.32','601','812','499'],['4','Matthew','2026-12-17','14:31:50','3451.24','3172','3725','500'],['5','Researcher 2','2026-12-17','14:37:15','1762.10','1640','1897','500']];install(rows,'Example data · not actual measurements');msg('Example data only — connect FieldLog to receive actual measurements.','warn');}
+$('connect').onclick=connect;$('download').onclick=downloadCSV;$('search').oninput=draw;$('filter').onchange=draw;$('demo').onclick=$('demo2').onclick=demo;
+$('clear').onclick=()=>{if(confirm('Clear displayed samples? This does not erase FieldLog device storage.')){install([],'');msg('View cleared. Waiting for export.');}};
+$('toggleLog').onclick=()=>{const hidden=$('log').hidden;$('log').hidden=!hidden;$('toggleLog').textContent=hidden?'Hide log':'Show log';$('toggleLog').setAttribute('aria-expanded',String(hidden));};
+$('import').onclick=()=>{$('paste').value='';$('file').value='';$('importError').hidden=true;$('importDialog').showModal();};
+$('cancelImport').onclick=()=>$('importDialog').close();
+$('file').onchange=async()=>{try{const file=$('file').files[0];if(file)$('paste').value=await file.text();}catch(e){$('importError').textContent=e.message;$('importError').hidden=false;}};
+$('confirmImport').onclick=()=>{try{if(capture)throw Error('Wait for active device export to finish');const rows=importText($('paste').value);if(origin&&!confirm('Replace current view with imported samples?'))return;install(rows,'Imported CSV · '+stamp());msg('Imported '+rows.length+' samples.');$('importDialog').close();}catch(e){$('importError').textContent=e.message;$('importError').hidden=false;}};
+if(!('serial' in navigator)){$('support').textContent='Serial access unavailable in this browser. Use desktop Chrome or Edge; CSV and log import still work.';}
+render();
+</script>
+</body>
+</html>
