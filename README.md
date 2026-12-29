@@ -6,6 +6,12 @@ FieldLog is a dual-core embedded system designed to simplify environmental data 
 
 Through my experience working at the NHERI RAPID Facility at the University of Washington, I found that collecting physical samples and manually documenting their associated information can be tedious. FieldLog explores how embedded systems can simplify this process through automated researcher identification, timestamping, environmental sensing, and data logging.
 
+## Project Demonstration
+
+[![FieldLog Project Demonstration](https://img.youtube.com/vi/O5d-kp7NQw8/0.jpg)](https://youtu.be/O5d-kp7NQw8)
+
+[Watch the full demonstration on YouTube](https://youtu.be/O5d-kp7NQw8)
+
 ## Features
 
 - RFID-based researcher identification
