@@ -82,8 +82,4 @@ Inter-task communication is implemented using four queues, two binary semaphores
 - Wireless data transfer
 - Desktop application for sample visualization
 
-## Project Background
-
-Developed as an independent course project for CSE 474: Introduction to Embedded Systems at the University of Washington, Autumn 2026.
-
 **Author:** Matthew Valencia
